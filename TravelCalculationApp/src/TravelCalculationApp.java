@@ -28,15 +28,17 @@ public class TravelCalculationApp {
 		
 		
 		System.out.println();
-		System.out.println("Travel time is:  " + nf.format((distance / speed)) + " hours.");
-		System.out.println("Gas required is: " + nf.format((distance / mpg)) + " gallons.");
-		System.out.println("Estimate cost of fuel is: $" + nf.format((mpg * gas)));
+		System.out.println("Travel time for " + distance + " miles:  " + nf.format((distance / speed)) + " hours.");
+		System.out.println("Gas required: " + nf.format((distance / mpg)) + " gallons.");
+		//System.out.println("Estimate cost of fuel is: $" + nf.format((mpg * gas)));
+		System.out.println("Estimate cost of fuel: $" + nf.format(((distance / mpg) * gas)));
 		System.out.println();
 		
-		System.out.println("Continue? (y/n):");
+		System.out.print("Continue? (y/n):");
 		choice = sc.next();
 		}
 		
+		System.out.println();
 		System.out.println("Bye");
 		sc.close();
 
