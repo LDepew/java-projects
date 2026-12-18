@@ -10,8 +10,8 @@ import java.io.IOException;
 import java.io.PrintWriter;
 
 //import business.User;
-import java.io.Console;
-import db.DAO;
+//import java.io.Console;
+//import db.DAO;
 public class LunarBankConsoleApp {
 	//private static DAO<User> userDAO = new UserDB();
 
@@ -23,7 +23,7 @@ public class LunarBankConsoleApp {
 		
 		String line = null;
 	    try {
-	        BufferedReader reader = new BufferedReader(new FileReader("D:\\users.txt"));
+	        BufferedReader reader = new BufferedReader(new FileReader("src/ui/users.txt"));
 	        while((line = reader.readLine()) != null){
 	        	  userData.add(line);
 	        	}
@@ -36,7 +36,7 @@ public class LunarBankConsoleApp {
 		
 		String line2 = null;
 	    try {
-	        BufferedReader reader2 = new BufferedReader(new FileReader("D:\\balances.txt"));
+	        BufferedReader reader2 = new BufferedReader(new FileReader("src/ui/balances.txt"));
 	        while((line2 = reader2.readLine()) != null){
 	        	  userBalance.add(line2);
 	        	}
@@ -55,40 +55,87 @@ public class LunarBankConsoleApp {
 		
 		Scanner sc =  new Scanner(System.in);
 		int command = 0;
-		String account = "";
+		int account;
+		boolean found = false;
+		
 			System.out.println();
 			System.out.println("1.\tSelect account: ");
 			System.out.println("2.\tAdd account: ");
 			System.out.println("3.\tDelete account: ");
-			account = sc.next();
+			System.out.println();
+			
+			System.out.print("Enter Selection: ");
+			account = sc.nextInt();
 			
 			double balance = 0;
 			String balanceStr = "";
-			if (account.equals("Add")) {
-				System.out.println("Add Account WOrking");
-				System.out.println("Enter name: ");
-				String accName = sc.next();
-				userData.add(accName);
-				userBalance.add("0.0");
-			}
-			else if (account.equals("Delete")) {
-				System.out.println("Delete account WOrking");
-				System.out.println("Enter name: ");
-				String delName = sc.next();
+			String name = "";
+			
+			if (account == 1) {
+				System.out.println();
+				System.out.print("Enter account name: ");
+				name = sc.next();
 				for (int i = 0; i < userData.size(); i++) {
-					if (userData.get(i).equals(delName)) {
-						userData.remove(i);
-						userBalance.remove(i);
+					if (name.equals(userData.get(i).toString())) {
+					System.out.println("match!");
+					balanceStr = userBalance.get(i);
+					balance = Double.parseDouble(balanceStr);
+					
+					found = true;
+					break;
 					}
 				}
-			}
-			else {
-			for (int i = 0; i < userData.size(); i++) {
-				if (account.equals(userData.get(i))) {
-				balanceStr = userBalance.get(i);
-				balance = Double.parseDouble(balanceStr);
+				if (!found) {
+					System.out.println();
+					System.out.println("User not found!");
+				}
+				}
+			else if (account == 2) {
+				System.out.println("Add Account Working");
+				System.out.print("Enter name: ");
+				//String addName = sc.next();
+				name = sc.next();
+				
+				found = false;
+				for (int i = 0; i < userData.size(); i++) {
+					if (name.equals(userData.get(i).toString())) {
+						found = true;
+						break;
+					}
+				}
+				
+				if (found) {
+					System.out.println();
+					System.out.println("User already exists!");
+				}
+				else {
+				userData.add(name);
+				userBalance.add("0.0");
+				System.out.println();
+				System.out.println("Welcome " + name + "!");
 				}
 			}
+			else if (account == 3) {
+				System.out.println("Delete account Working");
+				System.out.print("Enter name: ");
+				//String delName = sc.next();
+				name = sc.next();
+				
+				found = false;
+				for (int i = 0; i < userData.size(); i++) {
+					if (userData.get(i).equals(name)) {
+						userData.remove(i);
+						userBalance.remove(i);
+						found = true;
+						System.out.println();
+						System.out.println("Account Removed Successfully!");
+						break;
+					}
+				}				
+				if (!found) {
+					System.out.println();
+					System.out.println("You have no account!");
+				}
 			}
 			
 		while (!(command == 5)) {
@@ -146,7 +193,57 @@ public class LunarBankConsoleApp {
 				}
 				break;
 			case 4:
-				System.out.println("Loan Calculator in progress");
+				double LoanAmt;
+				double LoanTerm;
+				int CreditScore;
+				double LoanInterest = 0;
+				System.out.print("Enter amount of loan: ");
+				LoanAmt = sc.nextDouble();
+				System.out.print("Enter Loan Term: ");
+				LoanTerm = sc.nextDouble();
+				System.out.print("Enter Credit Score: ");
+				CreditScore = sc.nextInt();
+				
+				if (CreditScore >= 800) {
+					LoanInterest = LoanAmt * .1555;
+					System.out.println();
+					System.out.println("Your loan will be: $" + LoanAmt);
+					System.out.println("Your loan term will be: " + LoanTerm + " years");
+					System.out.println("The interest on your loan will be: $" + LoanInterest);
+					System.out.println();
+				}
+				else if (CreditScore >= 740) {
+					LoanInterest = LoanAmt * .1787;
+					System.out.println();
+					System.out.println("Your loan will be: $" + LoanAmt);
+					System.out.println("Your loan term will be: " + LoanTerm + " years");
+					System.out.println("The interest on your loan will be: $" + LoanInterest);
+					System.out.println();
+				}
+				else if (CreditScore >= 670) {
+					LoanInterest = LoanAmt * .2026;
+					System.out.println();
+					System.out.println("Your loan will be: $" + LoanAmt);
+					System.out.println("Your loan term will be: " + LoanTerm + " years");
+					System.out.println("The interest on your loan will be: $" + LoanInterest);
+					System.out.println();
+				}
+				else if (CreditScore >= 580) {
+					LoanInterest = LoanAmt * .2729;
+					System.out.println();
+					System.out.println("Your loan will be: $" + LoanAmt);
+					System.out.println("Your loan term will be: " + LoanTerm + " years");
+					System.out.println("The interest on your loan will be: $" + LoanInterest);
+					System.out.println();
+				}
+				else {
+					LoanInterest = LoanAmt * .3018;
+					System.out.println();
+					System.out.println("Your loan will be: $" + LoanAmt);
+					System.out.println("Your loan term will be: " + LoanTerm + " years");
+					System.out.println("The interest on your loan will be: $" + LoanInterest);
+					System.out.println();
+				}
 				try {
 					TimeUnit.SECONDS.sleep(2);
 				} catch (InterruptedException e) {
@@ -160,16 +257,18 @@ public class LunarBankConsoleApp {
 		sc.close();
 		
 		for (int i = 0; i < userData.size(); i++) {
-		if (account.equals(userData.get(i))) {
+		//if (account.equals(userData.get(i))) {
+		if (name.equals(userData.get(i).toString())) {
 			//System.out.println("bala$%" + balance);
 		balanceStr = String.valueOf(balance);
+			//balanceStr = String.format("%.2f", balance);
 		userBalance.set(i, balanceStr);
 		}
 	}
 		
 		//System.out.println("idk" + balanceStr);
 		
-		try (PrintWriter out = new PrintWriter("D:\\users.txt")) {
+		try (PrintWriter out = new PrintWriter("src/ui/users.txt")) {
 			for (int i = 0; i < userData.size(); i++) {
 				out.println(userData.get(i));
 				//System.out.println(userData.get(i));
@@ -180,7 +279,7 @@ public class LunarBankConsoleApp {
 			e.printStackTrace();
 		}
 		
-		try (PrintWriter out2 = new PrintWriter("D:\\balances.txt")) {
+		try (PrintWriter out2 = new PrintWriter("src/ui/balances.txt")) {
 			for (int i = 0; i < userBalance.size(); i++) {
 				out2.println(userBalance.get(i));
 				//System.out.println(userBalance.get(i));
@@ -193,5 +292,4 @@ public class LunarBankConsoleApp {
 		}
 		System.out.println("Bye!");
 	}
-
 	}
