@@ -76,14 +76,15 @@ public class ZombieHunterApp {
      				} catch (InterruptedException e) {
      					// TODO Auto-generated catch block
      					e.printStackTrace();
-     				}             		 
+     				} 
             	 }
-             } else {
-            	 System.out.println("Weapon not found in backpack!");
+            	 break;
              }
-        }
+            
+		}
 		
 		input.close();
+		}
 	}
+	
 
-}
